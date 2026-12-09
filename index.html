@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#121826">
   <title>Bloeddruk & Hartslag PWA</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="door%20jouw%20ontwikkeld.PNG">
-  <link rel="apple-touch-icon" href="door%20jouw%20ontwikkeld.PNG">
+  <link rel="icon" type="image/png" href="watermarked_img_10344530743722742660.png">
+  <link rel="apple-touch-icon" href="watermarked_img_10344530743722742660.png">
   <style>
     :root {
       --bg: #0f172a;
@@ -238,7 +238,7 @@
 
   <header>
     <div class="brand">
-      <img src="door%20jouw%20ontwikkeld.PNG" alt="Icoon">
+      <img src="watermarked_img_10344530743722742660.png" alt="Icoon">
       <span>Bloeddruk &amp; Hartslag</span>
     </div>
     <button class="btn btn-secondary no-print" onclick="laadGegevens()">Vernieuwen</button>
@@ -335,8 +335,7 @@
   </div>
 
   <script>
-    // Vul hier jouw Google Apps Script Web-app URL in:
-    const API_URL = 'PLAATS_HIER_JOUW_APPS_SCRIPT_WEB_APP_URL';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxaSV4TXtWaIdLnCdsyP8GQ4j8D4kbgCU2W3aC9AFd5yqdbbL4zGNl4ZlSi-NgyK2pkQw/exec';
 
     let alleRijen = [];
     let bewerkRegelNummer = null;
@@ -492,7 +491,6 @@
       }
     }
 
-    // Kleurcodering per regel
     function kleurKlasseVoorRegel(r) {
       if (r.bovendruk >= 160 || r.onderdruk >= 100 || r.bovendruk < 90 || r.hartslag > 110 || r.hartslag < 45) {
         return 'status-bad';
@@ -504,7 +502,6 @@
     }
 
     function parseDatumNaarIso(datumNL) {
-      // dd-mm-yyyy -> yyyy-mm-dd
       const p = String(datumNL || '').split('-');
       if (p.length === 3 && p[2].length === 4) {
         return `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}`;
@@ -574,7 +571,6 @@
       }).join('');
     }
 
-    // Export Excel (.xls HTML-tabel voor periode)
     function exportExcel() {
       const rijen = getGefilterdeRijen();
       if (!rijen.length) return alert('Geen metingen om te exporteren.');
@@ -594,14 +590,12 @@
       URL.revokeObjectURL(url);
     }
 
-    // Export PDF (print-dialoog met periode-overzicht)
     function exportPdf() {
       window.print();
     }
 
-    // 3 aparte grafieken; index 0 van alleRijen (regel 2) staat links (vooraan)
     function tekenAlleGrafieken() {
-      const data = alleRijen.slice(0, 25); // nieuwste vooraan
+      const data = alleRijen.slice(0, 25);
       tekenEnkeleGrafiek('chart-boven', data, 'bovendruk', '#ef4444', 60, 220);
       tekenEnkeleGrafiek('chart-onder', data, 'onderdruk', '#38bdf8', 30, 140);
       tekenEnkeleGrafiek('chart-hart', data, 'hartslag', '#22c55e', 35, 160);
