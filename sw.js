@@ -1,9 +1,9 @@
-const CACHE_NAME = 'bloeddruk-pwa-v1';
+const CACHE_NAME = 'bloeddruk-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './door%20jouw%20ontwikkeld.PNG'
+  './watermarked_img_10344530743722742660.png'
 ];
 
 self.addEventListener('install', event => {
