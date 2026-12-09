@@ -1,0 +1,22 @@
+{
+  "name": "Bloeddruk & Hartslag",
+  "short_name": "Bloeddruk",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#121826",
+  "icons": [
+    {
+      "src": "door jouw ontwikkeld.PNG",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "door jouw ontwikkeld.PNG",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
